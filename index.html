@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureFlow Designs | Premium Portfolio</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #8e2de2;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #10101a 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        header span { color: var(--primary); }
+        header p { font-size: 1.1rem; color: #888; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* Pricing Section */
+        .pricing-container {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background: var(--glass);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.05);
+            transform: scale(1.05);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary); }
+        .price-card .price { font-size: 2.2rem; font-weight: 700; margin-bottom: 20px; }
+        .price-card .price span { font-size: 1rem; color: #888; }
+        
+        .price-card ul { list-style: none; margin-bottom: 30px; text-align: left; }
+        .price-card ul li { margin-bottom: 12px; color: #ccc; font-size: 0.9rem; }
+        .price-card ul li i { color: var(--primary); margin-right: 10px; }
+
+        .btn-order {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover { box-shadow: 0 0 20px var(--primary); transform: scale(1.05); }
+
+        /* Portfolio Gallery */
+        .gallery-container { padding: 100px 5%; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; font-family: 'Space Grotesk', sans-serif; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .item { position: relative; border-radius: 15px; overflow: hidden; background: var(--glass); border: 1px solid var(--card-border); height: 320px; transition: 0.4s ease; }
+        .item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .item:hover img { transform: scale(1.1); filter: brightness(0.4); }
+        .info { position: absolute; bottom: -100%; left: 0; width: 100%; padding: 20px; transition: 0.4s ease; text-align: center; }
+        .item:hover .info { bottom: 0; }
+        .info h3 { font-size: 1.1rem; color: var(--primary); }
+
+        .wa-btn { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 2000; transition: 0.3s; }
+        
+        footer { padding: 60px 5%; background: #080808; text-align: center; border-top: 1px solid var(--card-border); }
+        footer .brand { margin-bottom: 20px; display: block; }
+        footer p { color: #555; }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .price-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="brand">FutureFlow</div>
+    </nav>
+
+    <header>
+        <h1 data-aos="fade-down">CREATIVE <br><span>FUTURE</span></h1>
+        <p data-aos="fade-up">FutureFlow Designs • High-Quality Graphics</p>
+    </header>
+
+    <!-- Pricing Section -->
+    <section class="pricing-container" id="pricing">
+        <h2 class="section-title" data-aos="fade-up">Our Packages</h2>
+        <div class="pricing-grid">
+            
+            <!-- Basic Plan -->
+            <div class="price-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>Single Post</h3>
+                <div class="price">Rs. 1,200 <span>/ Design</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> High Quality Design</li>
+                    <li><i class="fas fa-check"></i> Any Social Media Size</li>
+                    <li><i class="fas fa-check"></i> 2 Revision Rounds</li>
+                    <li><i class="fas fa-check"></i> 24-48 Hours Delivery</li>
+                </ul>
+                <a href="https://wa.me/94765772578?text=I'm%20interested%20in%20Single%20Post%20Package" class="btn-order">Order Now</a>
+            </div>
+
+            <!-- Best Seller Plan -->
+            <div class="price-card featured" data-aos="fade-up" data-aos-delay="200">
+                <div style="background: var(--primary); color: #000; font-size: 0.7rem; font-weight: bold; padding: 5px; position: absolute; top: 15px; right: -25px; transform: rotate(45deg); width: 100px;">POPULAR</div>
+                <h3>Growth Pack</h3>
+                <div class="price">Rs. 5,000 <span>/ 15 Posts</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> 15 Creative Designs</li>
+                    <li><i class="fas fa-check"></i> Custom Brand Style</li>
+                    <li><i class="fas fa-check"></i> Source Files Included</li>
+                    <li><i class="fas fa-check"></i> Priority Support</li>
+                </ul>
+                <a href="https://wa.me/94765772578?text=I'm%20interested%20in%2015%20Post%20Package" class="btn-order">Order Now</a>
+            </div>
+
+            <!-- Management Plan -->
+            <div class="price-card" data-aos="fade-up" data-aos-delay="300">
+                <h3>Social Manage</h3>
+                <div class="price">Rs. 7,500 <span>/ Start</span></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Page Optimization</li>
+                    <li><i class="fas fa-check"></i> Content Planning</li>
+                    <li><i class="fas fa-check"></i> Weekly Posting</li>
+                    <li><i class="fas fa-check"></i> Audience Engagement</li>
+                </ul>
+                <a href="https://wa.me/94765772578?text=I'm%20interested%20in%20Social%20Media%20Management" class="btn-order">Order Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="gallery-container">
+        <h2 class="section-title" data-aos="fade-in">Our Portfolio</h2>
+        <div class="gallery-grid" id="portfolio-grid">
+            <!-- JavaScript will load images here -->
+        </div>
+    </div>
+
+    <a href="https://wa.me/94765772578" class="wa-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="brand">FutureFlow Designs</div>
+        <p>Premium Graphic Solutions • +94 76 577 2578</p>
+        <p style="margin-top: 40px; opacity: 0.3; font-size: 0.8rem;">&copy; 2024 FutureFlow Designs.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const gallery = document.getElementById('portfolio-grid');
+        const pngImages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+        
+        pngImages.forEach(num => {
+            gallery.innerHTML += `
+                <div class="item" data-aos="zoom-in">
+                    <img src="webimage/m (${num}).png" alt="Design">
+                    <div class="info"><h3>Design ${num}</h3><p>FutureFlow Designs</p></div>
+                </div>`;
+        });
+
+        const others = ['m (1).jpeg', 'm (1).jpg', 'm (2).jpg'];
+        others.forEach(img => {
+            gallery.innerHTML += `
+                <div class="item" data-aos="zoom-in">
+                    <img src="webimage/${img}" alt="Design">
+                    <div class="info"><h3>Premium Art</h3><p>FutureFlow Designs</p></div>
+                </div>`;
+        });
+    </script>
+</body>
+</html>
